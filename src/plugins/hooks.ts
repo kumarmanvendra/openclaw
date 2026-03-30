@@ -210,7 +210,7 @@ export function createHookRunner(registry: PluginRegistry, options: HookRunnerOp
       left: acc?.appendContext,
       right: next.appendContext,
     }),
-    prompt: lastDefined(acc?.prompt, next.prompt),
+    prompt: firstDefined(acc?.prompt, next.prompt),
     prependSystemContext: concatOptionalTextSegments({
       left: acc?.prependSystemContext,
       right: next.prependSystemContext,

@@ -1408,7 +1408,7 @@ export async function runEmbeddedAttempt(
           legacyBeforeAgentStartResult: params.legacyBeforeAgentStartResult,
         });
         {
-          if (hookResult?.prompt) {
+          if (typeof hookResult?.prompt === "string") {
             effectivePrompt = hookResult.prompt;
             log.debug(`hooks: replaced prompt via hook (${hookResult.prompt.length} chars)`);
           }
